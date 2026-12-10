@@ -11,7 +11,14 @@ use cronlaunch::core::util::init_logging;
 /// Login agents run at user login and are represented in launchd via RunAtLoad=true.
 /// This binary provides a dedicated CLI so listing and filtering can stay intuitive.
 #[derive(Parser, Debug)]
-#[command(author, version, about)]
+#[command(
+    author,
+    version,
+    about,
+    after_help = r#"Related commands:
+  On a schedule:         cronl "0 1 * * *" -- /path/to/handler
+  On directory changes:  watchl ~/Downloads -- /path/to/handler"#
+)]
 struct Args {
     /// Show login jobs
     #[arg(long)]

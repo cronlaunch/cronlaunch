@@ -10,7 +10,14 @@ use cronlaunch::core::util::init_logging;
 /// This binary focuses on StartCalendarInterval jobs and provides a CLI that mirrors
 /// familiar cron usage while producing launchd-compatible plists under LaunchAgents.
 #[derive(Parser, Debug)]
-#[command(author, version, about)]
+#[command(
+    author,
+    version,
+    about,
+    after_help = r#"Related commands:
+  Run at login:          loginl ~/my-job -- /path/to/handler
+  On directory changes:  watchl ~/Downloads -- /path/to/handler"#
+)]
 struct Args {
     /// Show all jobs
     #[arg(long)]

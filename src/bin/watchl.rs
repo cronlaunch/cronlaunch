@@ -11,7 +11,14 @@ use cronlaunch::core::util::init_logging;
 /// This binary exists to provide a focused interface for file-watcher jobs where launchd
 /// triggers execution when the watched directories change.
 #[derive(Parser, Debug)]
-#[command(author, version, about)]
+#[command(
+    author,
+    version,
+    about,
+    after_help = r#"Related commands:
+  On a schedule:         cronl "0 1 * * *" -- /path/to/handler
+  Run at login:          loginl ~/my-job -- /path/to/handler"#
+)]
 struct Args {
     /// Show watchers
     #[arg(long)]
